@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-dotenv
+python-multipart
+pydantic
+httpx
+pytest
+huggingface_hub
+chromadb
+sentence-transformers
+# passport reader (its models come inside the package; it has no version for Python 3.13 yet)
+rapidocr_onnxruntime==1.4.4; python_version < "3.13"

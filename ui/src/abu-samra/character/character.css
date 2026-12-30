@@ -1,0 +1,51 @@
+/* Abu Samra's two friends. Theme colours only. Motion is small and stops for people who ask for less motion. */
+.ac { flex-shrink: 0; overflow: visible; }
+.ac-navy { fill: var(--navy); } .ac-blue { fill: var(--blue); } .ac-white { fill: var(--white); } .ac-beige { fill: var(--beige); }
+.ac-gold { fill: var(--gold); } .ac-gold-light { fill: var(--gold-light); } .ac-gold-deep { fill: var(--gold-deep); }
+.ac-outline { stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; }
+.ac [class*='ac-line'] { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+.ac .ac-line-navy { stroke: var(--navy); stroke-width: 3; }
+.ac .ac-line-gold { stroke: var(--gold); stroke-width: 2; }
+.ac .ac-line-sign { stroke: var(--gold-deep); stroke-width: 3; }
+.ac .ac-line-ok { stroke: var(--success); stroke-width: 3; }
+.ac .ac-line-limb { stroke: var(--gold-deep); stroke-width: 6; }
+.ac .ac-line-light { stroke: var(--gold-light); }
+.ac-edge { stroke: var(--gold); stroke-width: 2.5; }
+.ac-pair { display: flex; gap: 14px; flex-shrink: 0; }
+.ac-wing-l, .ac-wing-r, .ac-cover { transform-box: fill-box; }
+.ac-wing-l { transform-origin: 100% 60%; } .ac-wing-r { transform-origin: 0% 60%; } .ac-cover { transform-origin: 0% 50%; }
+/* the resting poses, also what people with reduced motion see */
+.ac-bird.ac-moving .ac-body { transform: translateY(-8px); }
+.ac-passport.ac-moving .ac-cover { transform: scaleX(0.55) skewY(-6deg); }
+.ac-q { font-size: 34px; font-weight: 700; fill: var(--gold-deep); }
+.ac-body { transform-box: fill-box; transform-origin: 50% 100%; }
+.ac-offline .ac-body { opacity: 0.55; }
+@media (prefers-reduced-motion: no-preference) {
+  /* always alive: a slow bob and sway at rest, the two of them not in step */
+  .ac-idle .ac-body, .ac-unknown .ac-body { animation: ac-rest 3.6s ease-in-out infinite; }
+  .ac-passport .ac-body { animation-delay: -1.3s; }
+  .ac-idle .ac-eyes, .ac-answering .ac-eyes { transform-box: fill-box; transform-origin: center; animation: ac-blink 4.5s infinite; }
+  .ac-thinking .ac-body, .ac-reading .ac-body { animation: ac-tilt 1.3s ease-in-out infinite; }
+  .ac-passport.ac-answering .ac-body { animation-delay: 0s, 0.5s; }
+  .ac-answering .ac-body { animation: ac-hop 0.5s ease-out 1, ac-rest 3.6s ease-in-out 0.5s infinite; }
+  .ac-bird.ac-moving .ac-body { animation: ac-fly 1.6s ease-in-out infinite; }
+  .ac-moving .ac-wing-l { animation: ac-flap-l 0.55s ease-in-out infinite alternate; }
+  .ac-moving .ac-wing-r { animation: ac-flap-r 0.55s ease-in-out infinite alternate; }
+  .ac-passport.ac-moving .ac-body { animation: none; }
+  .ac-passport.ac-moving .ac-cover { animation: ac-open 2.2s ease-in-out infinite; }
+  .ac-dots circle { animation: ac-dot 1.2s infinite; }
+  .ac-dots circle:nth-child(2) { animation-delay: 0.2s; }
+  .ac-dots circle:nth-child(3) { animation-delay: 0.4s; }
+  .ac-pulse { animation: ac-dot 1s infinite; }
+  .ac-scan { animation: ac-scan 1.4s ease-in-out infinite alternate; }
+}
+@keyframes ac-rest { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
+@keyframes ac-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes ac-tilt { 0%, 100% { transform: rotate(-5deg); } 50% { transform: translateY(-3px) rotate(5deg); } }
+@keyframes ac-hop { 40% { transform: translateY(-7px); } }
+@keyframes ac-dot { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes ac-scan { to { transform: translateY(24px); } }
+@keyframes ac-fly { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(-13px); } }
+@keyframes ac-flap-l { from { transform: rotate(16deg); } to { transform: rotate(-24deg); } }
+@keyframes ac-flap-r { from { transform: rotate(-16deg); } to { transform: rotate(24deg); } }
+@keyframes ac-open { 0%, 12%, 100% { transform: none; } 50%, 62% { transform: scaleX(0.14) skewY(-10deg); } }

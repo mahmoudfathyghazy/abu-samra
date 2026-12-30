@@ -1,0 +1,94 @@
+/* Abu Samra: chat page. Theme variables only. */
+.as-page { width: 100%; min-width: 0; max-width: 760px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; gap: 16px; padding: 8px 0 0; }
+/* The box sits on a strip with the page colour, so the chat passes under it and never shows around it */
+.as-dock { position: sticky; bottom: 0; z-index: 2; background: var(--beige); padding: 10px 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.as-hello { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.as-hello h1 { font-size: 2rem; color: var(--navy); }
+.as-list { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.as-user { align-self: flex-start; max-width: 75%; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; box-shadow: var(--shadow-sm); }
+.as-bot { align-self: stretch; padding: 4px 2px; display: flex; flex-direction: column; gap: 10px; }
+.as-table-wrap { overflow: auto; max-height: 60vh; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--white); }
+.as-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.as-table th { position: sticky; top: 0; z-index: 1; background: var(--beige); padding: 6px 8px; text-align: left; white-space: nowrap; }
+.as-table td span { display: block; padding: 5px 7px; white-space: nowrap; }
+.as-table td { border-top: 1px solid var(--border); padding: 2px 4px; }
+.as-table input { width: 100%; min-width: 90px; border: 1px solid transparent; background: transparent; padding: 4px 6px; border-radius: 6px; }
+.as-table input:focus { outline: none; border-color: var(--gold); background: var(--white); }
+.as-copy { align-self: flex-start; border: 1px solid var(--border-strong); background: var(--white); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.as-copy:hover { border-color: var(--gold); }
+.as-box { background: var(--white); border: 1px solid var(--border-strong); border-radius: 22px; padding: 12px 14px 10px; box-shadow: var(--shadow); }
+.as-box textarea { width: 100%; border: none; resize: none; outline: none; background: transparent; min-height: 28px; max-height: 160px; }
+.as-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.as-round { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--white); cursor: pointer; font-size: 1.1rem; display: inline-flex; align-items: center; justify-content: center; }
+.as-round:hover { border-color: var(--gold); }
+.as-wave { display: flex; align-items: center; gap: 10px; color: var(--gold); }
+.as-wave canvas { flex: 1; min-width: 0; height: 28px; }
+.as-wave span { color: var(--text-muted); }
+.as-rec { background: var(--danger-bg); border-color: var(--danger); }
+.as-send { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--navy); color: var(--white); cursor: pointer; font-size: 1.1rem; }
+.as-send:disabled { opacity: 0.35; cursor: default; }
+.as-note { text-align: center; margin: 0; }
+.as-row-ok td { background: var(--white); }
+.as-row-bad td { background: var(--warning-bg); }
+.as-cell-bad span, .as-cell-bad input { color: var(--danger); font-weight: 600; }
+.as-why td { background: var(--warning-bg); color: var(--warning); font-size: 0.8rem; padding: 0 8px 6px; border-top: none; }
+.as-num { width: 1%; text-align: center; color: var(--text-muted); white-space: nowrap; }
+.as-table td input:hover { border-color: var(--border-strong); }
+.as-row-look td, .as-why-look td { background: var(--beige); }
+.as-look { background: var(--beige); color: var(--navy); }
+.as-look-note { margin: 0; }
+.as-pill { border-radius: 999px; padding: 1px 10px; font-weight: 600; }
+.as-ok { background: var(--success-bg); color: var(--success); }
+.as-bad { background: var(--warning-bg); color: var(--warning); }
+.as-link { border: none; background: none; color: var(--blue); cursor: pointer; text-decoration: underline; padding: 0; }
+.as-add { position: relative; }
+.as-menu { position: absolute; bottom: 42px; right: 0; background: var(--white); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; min-width: 240px; z-index: 5; }
+.as-menu button { border: none; background: none; text-align: right; padding: 9px 12px; cursor: pointer; }
+.as-menu button:hover { background: var(--beige); }
+.as-row-kept td, .as-why-kept td { background: var(--info-bg); }
+.as-why-kept td { color: var(--blue); }
+.as-kept { background: var(--info-bg); color: var(--blue); }
+.as-why .as-link { font-size: 0.8rem; margin-inline-start: 6px; }
+
+/* answers keep their line breaks (Abu Samra review, 22 Dec) */
+.as-text { white-space: pre-wrap; min-width: 0; padding-top: 6px; }
+.as-said { display: flex; align-items: flex-start; gap: 8px; }
+
+/* the character and the steps of an answer (23 Dec) */
+.as-who { display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 2; background: var(--beige); padding: 6px 0; }
+@media (max-width: 900px) { .as-who { position: static; } } /* the top bar wraps there */
+.as-how { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.as-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.as-step { flex: 1 1 170px; min-width: 0; background: var(--white); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px 12px; display: flex; flex-direction: column; }
+.as-step .code { overflow-wrap: anywhere; text-align: right; color: var(--text-muted); }
+.as-step-now { border-color: var(--gold); border-width: 2px; }
+.as-step-done { border-color: var(--success); }
+.as-step-later { opacity: 0.6; }
+.as-step-no { background: var(--warning-bg); }
+.as-sources { margin: 6px 0; padding-inline-start: 18px; }
+.as-how summary { cursor: pointer; color: var(--blue); }
+.as-how details p { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .as-step { animation: as-pop 0.3s ease-out backwards; }
+}
+@keyframes as-pop { from { opacity: 0; transform: translateY(8px); } }
+
+/* photos in the box and in the message, and the trip dialog (23 Dec) */
+.as-photos { list-style: none; margin: 0; padding: 4px 0; display: flex; flex-wrap: wrap; gap: 8px; max-height: 230px; overflow-y: auto; }
+.as-photo { position: relative; width: 84px; height: 64px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--beige); }
+.as-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.as-photo button { position: absolute; top: -4px; inset-inline-end: -4px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--white); cursor: pointer; line-height: 1; padding: 0; }
+.as-photo-mark { position: absolute; bottom: 3px; inset-inline-start: 3px; min-width: 20px; text-align: center; border-radius: 999px; font-weight: 700; font-size: 0.8rem; background: var(--success-bg); color: var(--success); }
+.as-photo-check .as-photo-mark { background: var(--warning-bg); color: var(--warning); }
+.as-photo-failed .as-photo-mark { background: var(--danger-bg); color: var(--danger); }
+.as-photo-waiting img { opacity: 0.45; }
+.as-photo-reading { border: 2px solid var(--gold); }
+.as-photo-reading::after { content: ''; position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--white); border-top-color: var(--gold); box-shadow: var(--shadow-sm); }
+.as-more { width: 84px; height: 64px; border: 1px dashed var(--border-strong); background: none; border-radius: var(--radius-sm); cursor: pointer; }
+.as-photos-wrap progress { accent-color: var(--gold); width: 160px; }
+.as-drop { border-color: var(--gold); border-style: dashed; }
+.as-warn { margin: 0; color: var(--warning); background: var(--warning-bg); padding: 6px 10px; border-radius: var(--radius-sm); }
+.as-main { background: var(--navy); color: var(--white); }
+.as-main:disabled { opacity: 0.4; cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .as-photo-reading::after { animation: as-spin 0.9s linear infinite; } }
+@keyframes as-spin { to { transform: rotate(360deg); } }

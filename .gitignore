@@ -1,0 +1,13 @@
+# secrets: only the .env.example files are shared
+.env
+.env.*
+!.env.example
+# made on each computer
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+*.log
+.DS_Store
